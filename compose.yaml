@@ -1,0 +1,8 @@
+services:
+  image:
+    platform: linux/amd64
+    build:
+      context: .
+    privileged: true
+    volumes:
+      - ./out:/workspace/out

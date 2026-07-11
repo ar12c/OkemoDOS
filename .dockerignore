@@ -1,0 +1,9 @@
+.git
+.github
+out
+target
+live-image/.build
+CLAUDE.md
+AGENTS.md
+.claude
+.opencode

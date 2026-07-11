@@ -1,0 +1,10 @@
+PRETTY_NAME="OkemoDOS 0.1"
+NAME="OkemoDOS"
+VERSION_ID="0.1"
+VERSION="0.1 (Tundra)"
+VERSION_CODENAME=tundra
+ID=okemodos
+ID_LIKE=debian
+HOME_URL="https://github.com/okemo/OkemoDOS"
+SUPPORT_URL="https://github.com/okemo/OkemoDOS/issues"
+BUG_REPORT_URL="https://github.com/okemo/OkemoDOS/issues"

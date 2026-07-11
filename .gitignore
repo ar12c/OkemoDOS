@@ -1,0 +1,17 @@
+CLAUDE.md
+AGENTS.md
+.claude/
+.opencode/
+target/
+out/
+live-image/.build/
+live-image/.build.log
+live-image/live-image-*.iso
+live-image/live-image-*.img
+live-image/live-image-*.contents
+live-image/live-image-*.packages
+live-image/live-image-*.zsync
+live-image/chroot/
+live-image/binary/
+live-image/cache/
+live-image/.stage/

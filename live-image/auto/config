@@ -1,0 +1,23 @@
+#!/bin/sh
+set -eu
+
+lb config noauto \
+    --architectures amd64 \
+    --archive-areas "main contrib non-free-firmware" \
+    --apt-recommends true \
+    --binary-images iso-hybrid \
+    --bootappend-live "boot=live components nottyautologin hostname=okemodos username=live" \
+    --bootloaders "syslinux,grub-efi" \
+    --debian-installer none \
+    --distribution trixie \
+    --firmware-binary true \
+    --firmware-chroot true \
+    --iso-application "OkemoDOS 0.1" \
+    --iso-publisher "OkemoDOS Project" \
+    --iso-volume "OKEMODOS_0_1" \
+    --linux-flavours amd64 \
+    --memtest none \
+    --security true \
+    --updates true \
+    --uefi-secure-boot enable \
+    "${@}"

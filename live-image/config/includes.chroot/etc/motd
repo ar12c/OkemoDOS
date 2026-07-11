@@ -1,0 +1,4 @@
+Welcome to OkemoDOS 0.1.
+
+Connect to a network with nmtui. Install Debian packages with apt.
+Run sudo okemo-installer to inspect the installer preview.

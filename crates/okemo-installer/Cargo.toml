@@ -1,0 +1,12 @@
+[package]
+name = "okemo-installer"
+edition.workspace = true
+rust-version.workspace = true
+version.workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "okemo-installer"
+path = "src/main.rs"

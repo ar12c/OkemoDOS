@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+
+systemctl enable NetworkManager.service
+systemctl enable okemodos-live-account.service
+printf '%%sudo ALL=(ALL:ALL) NOPASSWD: ALL\n' > /etc/sudoers.d/okemodos-live
+chmod 0440 /etc/sudoers.d/okemodos-live

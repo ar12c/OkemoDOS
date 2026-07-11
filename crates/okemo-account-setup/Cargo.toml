@@ -1,0 +1,12 @@
+[package]
+name = "okemo-account-setup"
+edition.workspace = true
+rust-version.workspace = true
+version.workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "okemo-account-setup"
+path = "src/main.rs"
