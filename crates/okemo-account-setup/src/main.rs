@@ -30,10 +30,7 @@ fn prompt(label: &str) -> io::Result<String> {
     io::stdout().flush()?;
     let mut value = String::new();
     if io::stdin().lock().read_line(&mut value)? == 0 {
-        return Err(io::Error::new(
-            io::ErrorKind::UnexpectedEof,
-            "input closed",
-        ));
+        return Err(io::Error::new(io::ErrorKind::UnexpectedEof, "input closed"));
     }
     Ok(value.trim_end_matches(['\r', '\n']).to_owned())
 }
@@ -44,10 +41,7 @@ fn prompt_password(label: &str) -> io::Result<String> {
     let guard = EchoGuard::disable()?;
     let mut value = String::new();
     if io::stdin().lock().read_line(&mut value)? == 0 {
-        return Err(io::Error::new(
-            io::ErrorKind::UnexpectedEof,
-            "input closed",
-        ));
+        return Err(io::Error::new(io::ErrorKind::UnexpectedEof, "input closed"));
     }
     drop(guard);
     Ok(value.trim_end_matches(['\r', '\n']).to_owned())
@@ -63,15 +57,14 @@ fn command_succeeded(command: &mut Command, failure: &str) -> io::Result<()> {
 
 fn create_account(username: &str, password: &str) -> io::Result<()> {
     command_succeeded(
-        Command::new("useradd")
-            .args([
-                "--create-home",
-                "--shell",
-                "/bin/bash",
-                "--groups",
-                "sudo",
-                username,
-            ]),
+        Command::new("useradd").args([
+            "--create-home",
+            "--shell",
+            "/bin/bash",
+            "--groups",
+            "sudo",
+            username,
+        ]),
         "useradd failed",
     )?;
 
@@ -96,7 +89,9 @@ fn create_account(username: &str, password: &str) -> io::Result<()> {
 
     if let Err(error) = result {
         let _ = fs::remove_file(COMPLETION_MARKER);
-        let cleanup = Command::new("userdel").args(["--remove", username]).status();
+        let cleanup = Command::new("userdel")
+            .args(["--remove", username])
+            .status();
         return match cleanup {
             Ok(status) if status.success() => Err(error),
             Ok(_) => Err(io::Error::other(format!(

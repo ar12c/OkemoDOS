@@ -17,7 +17,9 @@ pub fn validate_username(username: &str) -> Result<(), &'static str> {
             || character == '-'
             || character == '_'
     }) {
-        return Err("username may only contain lowercase letters, numbers, hyphens, and underscores");
+        return Err(
+            "username may only contain lowercase letters, numbers, hyphens, and underscores",
+        );
     }
 
     Ok(())
